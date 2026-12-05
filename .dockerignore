@@ -1,9 +1,0 @@
-**
-!package.json
-!package-lock.json
-!next.config.ts
-!postcss.config.mjs
-!tsconfig.json
-!next-env.d.ts
-!src/
-!src/**

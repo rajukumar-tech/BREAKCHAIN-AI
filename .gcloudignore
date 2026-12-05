@@ -1,6 +1,0 @@
-# Keep credentials and generated files out of Cloud Build's source archive.
-.gcloudignore
-.git
-.gitignore
-#!include:.gitignore
-design-references/

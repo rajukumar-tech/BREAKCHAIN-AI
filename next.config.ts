@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 const config:NextConfig={
  ...(process.env.BREAKCHAIN_E2E==="1"?{distDir:".next-e2e"}:{}),
- ...(process.env.BREAKCHAIN_CONTAINER==="1"?{output:"standalone"}:{}),
  poweredByHeader:false,
  async headers(){
   return [{source:"/:path*",headers:[

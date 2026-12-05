@@ -16,13 +16,13 @@ Challenge: **Fraud Shield — Fighting AI-Powered Scams**. Focus: digital arrest
 - [image.ts](src/lib/image.ts) strengthens format and dimension checks. Previously, a file with only JPEG signature bytes could pass the initial check. PNG chunk boundaries, JPEG frame and scan structure, and WebP chunk boundaries and dimensions are now checked where available. Full decoding and malware scanning remain outside these checks.
 - Gemini uses a fixed server-side destination with redirects disabled. Findings must match text evidence or be labeled as image observations. Recommended actions and advisory URLs are server-owned. Text reaches React as text. Provider tests cover ungrounded findings, prompt-like instructions, unsupported links, credentials, response schema, and failures.
 - `git check-ignore .env.local` passed. [scan-secrets.mjs](scripts/scan-secrets.mjs) checks working-tree files, reachable historical blobs, and public build assets without printing secret values. This checkout has zero commits and zero remotes, so there were no historical blobs or remote history to inspect. The scanner detects the configured key and common token formats.
-- [Dockerfile](Dockerfile) uses a non-root runtime. [.dockerignore](.dockerignore) limits the build context to source and build inputs. Attach credentials from Secret Manager at runtime.
+- Vercel runs the Next.js routes on the server. [.vercelignore](.vercelignore) excludes local environment files from CLI uploads. Configure the Gemini key as a sensitive Vercel environment variable.
 - Remaining limitations. The rate cap is per instance, and non-Vercel traffic shares a bucket on that instance. Redaction is heuristic and uploaded images are sent as selected. The CSP covers embedding and document behavior. Script execution relies on React escaping and the application’s lack of unsafe HTML sinks.
 
 ## 3. Efficiency
 
 - [analyze.tsx](src/components/analyze.tsx) prevents duplicate submits while the request is pending and defers loading the result-validation schema until submission. [provider.ts](src/lib/provider.ts) serializes the request once and allows at most one request per eligible model under the attempt timeouts and overall deadline. Rules, emergency guidance and Safety Check can run without a provider call.
-- UI illustrations use CSS and SVG. Reference PNGs are excluded from the Docker build. This review added no runtime dependency or caching of submitted evidence.
+- UI illustrations use CSS and SVG. Reference PNGs are development assets and are not served to users. This review added no runtime dependency or caching of submitted evidence.
 - Measure using `node scripts/browser-production-smoke.mjs` and its `--live` mode. Measurements come from local production runs with synthetic inputs and a small sample. No load test or field-performance score was obtained.
 - The homepage HTML referenced 589,769 bytes of JavaScript and Scam X-Ray referenced 619,771 bytes. Gzipping the referenced files individually totaled 183,895 and 194,641 bytes respectively. Both referenced 35,518 CSS bytes (9,264 bytes gzip). These counts cover assets referenced in initial HTML and exclude interaction chunks and navigation prefetch.
 - A cold-cache, unthrottled Chrome DevTools trace of Scam X-Ray on local production measured 251 ms LCP, 22 ms TTFB, and 0.00 CLS. This is one lab navigation sample.
@@ -62,16 +62,7 @@ Live and deterministic results are listed separately below. The HTML and prompt-
 
 ## Submission and verification
 
-The repository includes Cloud Run container inputs and local reproduction steps in the [README](README.md). Publishing requires a GitHub repository and a verified service URL. No remote was configured, and no cloud resources were created. Docker and the Google Cloud CLI were unavailable in this environment. The Linux container and Cloud Run ingress remain unverified.
-
-To check the image from PowerShell with Docker Desktop in Linux container mode:
-
-```powershell
-docker build --platform linux/amd64 -t breakchain-ai:local .
-docker run --rm -p 127.0.0.1:8080:8080 breakchain-ai:local
-```
-
-In a second PowerShell window run `Invoke-RestMethod http://127.0.0.1:8080/api/health`.
+See the [README](README.md) for local reproduction and Vercel deployment.
 
 ### Results
 
@@ -91,7 +82,5 @@ In a second PowerShell window run `Invoke-RestMethod http://127.0.0.1:8080/api/h
 **Failed during verification and corrected.** The first full production browser run rejected legitimate same-origin form requests because the Next.js bind address differed from the Host. The final production smoke and origin regression tests passed after the fix.
 
 **Skipped.** No tests were skipped in the final evaluation, unit/integration or Playwright runs.
-
-**Blocked.** There was no Docker runtime or Cloud Run service available to validate the image and deployed ingress. A public GitHub and Cloud Run submission URL have not been created.
 
 **Unverified.** Live Gemini image inference, deployment-wide rate limiting, independent screen-reader testing, and field performance. Screenshot analysis with deterministic provider output and honest image-only fallback both have regression coverage.
