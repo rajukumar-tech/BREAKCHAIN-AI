@@ -1,0 +1,13 @@
+export const guidance = [
+ {id:"cbi-arrest",organization:"Central Bureau of Investigation",title:"CBI advisory on digital arrest",url:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2261539&lang=2&reg=3",keywords:["digital arrest","video call"],category:"Digital arrest",guidance:"CBI states there is no legal concept of digital arrest. Verify notices separately through official channels."},
+ {id:"mha-coercion",organization:"Ministry of Home Affairs",title:"Alert on blackmail and digital arrest",url:"https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2020570&lang=2&reg=48",published:"2024-05-14",keywords:["police","arrest","transfer","verification","family","disconnect"],category:"Authority impersonation",guidance:"Impersonators threaten victims or hold them on video and demand money to resolve a supposed case. Report such incidents to 1930 or the national portal."},
+ {id:"rbi-otp",organization:"Reserve Bank of India",title:"BE(A)WARE · OTP-based fraud",url:"https://rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=23",keywords:["otp","pin","password"],category:"Credentials",guidance:"Keep OTPs, PINs and other credentials private. Contact your bank independently through its official channels."},
+ {id:"rbi-remote",organization:"Reserve Bank of India",title:"BE(A)WARE · Screen sharing and remote access",url:"https://rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=11",keywords:["remote access","remote-access","anydesk","teamviewer","screen sharing"],category:"Remote access",guidance:"Unsolicited screen-sharing requests can expose financial credentials. Use an independently verified official support number."},
+ {id:"rbi-kyc",organization:"Reserve Bank of India",title:"Financial Literacy Week · KYC fraud",url:"https://www.rbi.org.in/FinancialEducation/FLW2026/English/69656_RBI%20FLW%20KYC%20Fraud%20POSM_Leaflet%20A5.pdf#page=1",keywords:["kyc","suspension","blocked"],category:"KYC fraud",guidance:"Avoid unknown links asking for KYC data. Keep OTPs, PINs and passwords private."},
+ {id:"trai-impersonation",organization:"Telecom Regulatory Authority of India",title:"Advisory on misuse of TRAI’s name",url:"https://www.trai.gov.in/sites/default/files/2025-08/PR_No.71of2025.pdf",keywords:["trai","sim","disconnect","deactivation"],category:"Telecom impersonation",guidance:"TRAI does not contact customers about mobile number disconnection, request credentials or threaten digital arrest."}
+].map(entry=>({...entry,verified:"2026-12-05"}));
+
+export function retrieve(text: string) {
+ const lower = text.toLowerCase();
+ return guidance.filter(source=>source.keywords.some(keyword=>lower.includes(keyword)));
+}
