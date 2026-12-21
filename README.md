@@ -1,6 +1,37 @@
 # BREAKCHAIN AI
 
-**Fraud Shield — Fighting AI-Powered Scams**
+**Evidence-first scam intervention for digital arrest and authority impersonation.**
+
+Next.js · TypeScript · Gemini · Playwright
+
+[Architecture](#architecture) · [Run locally](#run-locally) · [Evaluation report](EVALUATION_REPORT.md) · [Verification record](VERIFICATION.md) · [Demo walkthrough](DEMO.md)
+
+## Engineering at a glance
+
+| Capability | Evidence |
+|---|---|
+| Explainable fraud triage | Evidence-linked findings, deterministic risk floor and source resolution |
+| Resilience | Primary/backup Gemini models and text-only rules fallback |
+| Test coverage | Recorded: 25 evaluation checks, 22 unit tests, 18 integration tests, 30 Playwright tests passed |
+| Privacy | Input validation, common identifier redaction, no evidence database |
+
+The counts are from the repository's [verification record](VERIFICATION.md), not a fresh test run. Live Gemini transport, dependency audit and deployment were not verified in that recorded run.
+
+### Design direction
+
+![BREAKCHAIN dashboard design reference](design-references/home.png)
+
+*Design reference, not a verified screenshot of the deployed app. See the [demo walkthrough](DEMO.md) to inspect the implemented experience.*
+
+```mermaid
+flowchart LR
+  A[Message or screenshot] --> B[Validate and redact]
+  B --> C[Retrieve advisory sources]
+  C --> D[AI analysis or rules fallback]
+  D --> E[Validate findings and risk floor]
+  E --> F[Evidence and safe next steps]
+```
+
 
 BREAKCHAIN helps people in India recognize digital arrest scams, impersonation and financial coercion. Its Claim-to-Reality Engine shows what was demanded, the evidence behind each finding, and what relevant official guidance says. It offers independent verification, pre-payment triage, emergency help and a user-controlled message for a trusted person.
 
