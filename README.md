@@ -1,5 +1,7 @@
 # BREAKCHAIN AI
 
+[Live demo](https://breakchain-ai.vercel.app) · [Fresh test results](TEST_RESULTS.md)
+
 **Evidence-first scam intervention for digital arrest and authority impersonation.**
 
 Next.js · TypeScript · Gemini · Playwright
